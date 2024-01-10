@@ -18,6 +18,11 @@ export const signUp=async(req,res)=>{
    }   
 }
 
+export const getAllUser=async (req,res)=>{
+    let user=await userModel.find()
+    res.json({messege:"success" ,user}) 
+}
+
 export const signIn=async(req,res)=>{
     const {email,password}=req.body
     const user=await userModel.findOne({email})
