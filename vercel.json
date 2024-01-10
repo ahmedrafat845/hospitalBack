@@ -1,12 +1,7 @@
-<<<<<<< HEAD
+
 {
     "version":2,
     "builds":[{"src":"./index.js","use":"@vercel/node"}],
     "routes":[{"src":"/(.*)","dest":"/"}]
-=======
-{
-    "version":2,
-    "builds":[{"src":"./index.js","use":"@vercel/node"}],
-    "routes":[{"src":"/(.*)","dest":"/"}]
->>>>>>> 473cf8d9406a8a54eb3ee79e82f8964b098d2738
+
 }
