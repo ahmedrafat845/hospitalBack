@@ -2,6 +2,7 @@ import express from 'express'
 import { dbConnection } from './DataBase/dbConnection.js'
 import testRouter from './src/modules/test/test.router.js'
 import cors from 'cors'
+import userRouter from './src/modules/user/user.router.js';
 
 
 const app = express()
@@ -12,6 +13,7 @@ dbConnection()
 
 app.use(cors())
 app.use(express.json())
+app.use('/users',userRouter)
 app.use('/tests',testRouter)
 
 
