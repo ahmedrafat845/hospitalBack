@@ -27,7 +27,7 @@ export const signIn=async(req,res)=>{
     const {email,password}=req.body
     const user=await userModel.findOne({email})
     if(user){
-        const match = await bcrypt.compare(password, user.password);
+        const match =  bcrypt.compare(password, user.password);
         if(match){
             let token=jwt.sign({name:user.name,role:user.role,userId:user._id},'ahmedrafat12')
             res.json({message:"success",token})
