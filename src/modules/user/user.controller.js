@@ -7,13 +7,13 @@ import bcrypt from 'bcryptjs';
 
 
 export const signUp=async(req,res)=>{
-    const {age,last_name, first_name,email,password}=req.body
+    const {age,name,email,password}=req.body
     const user=await userModel.findOne({email})
    if(user){
     res.json({message:'the email is already used'})
    }else{
     bcrypt.hash(password, 8, async function(err, hash) {
-        await userModel.insertMany({last_name, first_name,email,password:hash})
+        await userModel.insertMany({name,email,password:hash})
         res.json({message:"success"})
         // Store hash in your password DB.
     });
