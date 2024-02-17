@@ -31,7 +31,7 @@ export const signIn=async(req,res)=>{
     if(user){
         const match = await bcrypt.compare(password, user.password);
         if(match){
-            let token=jwt.sign({name:user.name,role:user.role,userId:user._id},'ahmedrafat12')
+            let token=jwt.sign({email:user.email,age:user.age,name:user.name,role:user.role,userId:user._id},'ahmedrafat12')
             res.json({message:"success",token})
 
 
