@@ -13,7 +13,7 @@ export const signUp=async(req,res)=>{
     res.json({message:'the email is already used'})
    }else{
     bcrypt.hash(password, 8, async function(err, hash) {
-        await userModel.insertMany({name,email,password:hash})
+        await userModel.insertMany({age,name,email,password:hash})
         res.json({message:"success"})
         // Store hash in your password DB.
     });
@@ -31,7 +31,7 @@ export const signIn=async(req,res)=>{
     if(user){
         const match = await bcrypt.compare(password, user.password);
         if(match){
-            let token=jwt.sign({email:user.email,age:user.age,name:user.name,role:user.role,userId:user._id},'ahmedrafat12')
+            let token=jwt.sign({age:user.age,email:user.email,name:user.name,role:user.role,userId:user._id},'ahmedrafat12')
             res.json({message:"success",token})
 
 
