@@ -4,7 +4,8 @@ const userSchema=new mongoose.Schema({
     name:String,
     email:String,
     password:String,
-    age:Number,
+    phoneNum:String,
+    id:String,
     role:{
         type:String,
         enum:['admin','user'],

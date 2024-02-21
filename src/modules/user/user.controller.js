@@ -1,5 +1,4 @@
 
-
 import jwt from "jsonwebtoken"
 import { userModel } from './../../../DataBase/models/user.model.js';
 import bcrypt from 'bcryptjs';
@@ -7,13 +6,13 @@ import bcrypt from 'bcryptjs';
 
 
 export const signUp=async(req,res)=>{
-    const {age,name,email,password}=req.body
+    const {phoneNum,id,name,email,password}=req.body
     const user=await userModel.findOne({email})
    if(user){
     res.json({message:'the email is already used'})
    }else{
-    bcrypt.hash(password, 8, async function(err, hash) {
-        await userModel.insertMany({age,name,email,password:hash})
+    bcrypt.hash(password, Number(process.env.Round), async function(err, hash) {
+        await userModel.insertMany({phoneNum,id,name,email,password:hash})
         res.json({message:"success"})
         // Store hash in your password DB.
     });
@@ -31,7 +30,7 @@ export const signIn=async(req,res)=>{
     if(user){
         const match = await bcrypt.compare(password, user.password);
         if(match){
-            let token=jwt.sign({age:user.age,email:user.email,name:user.name,role:user.role,userId:user._id},'ahmedrafat12')
+            let token=jwt.sign({email:user.email,name:user.name,role:user.role,userId:user._id},process.env.secretKey)
             res.json({message:"success",token})
 
 

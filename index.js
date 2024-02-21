@@ -1,12 +1,14 @@
 import express from 'express'
 import { dbConnection } from './DataBase/dbConnection.js'
-import testRouter from './src/modules/test/test.router.js'
 import cors from 'cors'
 import userRouter from './src/modules/user/user.router.js';
+import hospitalRouter from './src/modules/Hospital/Hospital.router.js';
+import dotenv from 'dotenv';
+dotenv.config();
 
 
 const app = express()
-const port = 3001
+const port = 3000
 
 
 dbConnection()
@@ -14,7 +16,7 @@ dbConnection()
 app.use(cors())
 app.use(express.json())
 app.use('/users',userRouter)
-app.use('/tests',testRouter)
+app.use('/hospitals',hospitalRouter)
 
 
 app.get('/', (req, res) => res.send('Hello World!'))
