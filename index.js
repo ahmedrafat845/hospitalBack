@@ -2,8 +2,12 @@ import express from 'express'
 import { dbConnection } from './DataBase/dbConnection.js'
 import cors from 'cors'
 import userRouter from './src/modules/user/user.router.js';
-import hospitalRouter from './src/modules/Hospital/Hospital.router.js';
+
 import dotenv from 'dotenv';
+import hospitalRouter from './src/modules/Hospital/Hospital.router.js';
+
+
+
 dotenv.config();
 
 
