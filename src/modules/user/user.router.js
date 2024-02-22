@@ -10,3 +10,6 @@ userRouter.get('/getAllUser',getAllUser)
 
 
 export default userRouter
+
+
+

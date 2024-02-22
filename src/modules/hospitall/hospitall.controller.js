@@ -1,4 +1,6 @@
-import { hospitalModel } from "../../../DataBase/models/Hospital.model.js"
+
+import { hospitalModel } from './../../../DataBase/models/Hospital.model.js';
+
 
 const addHospital= async (req,res)=>{
     const { title ,availableBed ,numOfBed,burn,ambulance}=req.body
@@ -16,3 +18,4 @@ export{
     addHospital,
     getAllHospitals
 }
+

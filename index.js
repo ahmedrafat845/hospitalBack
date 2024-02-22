@@ -4,7 +4,8 @@ import cors from 'cors'
 import userRouter from './src/modules/user/user.router.js';
 
 import dotenv from 'dotenv';
-import hospitalRouter from './src/modules/Hospital/Hospital.router.js';
+import hospitallRouter from './src/modules/hospitall/hospitall.router.js';
+
 
 
 
@@ -21,7 +22,7 @@ dbConnection()
 app.use(cors())
 app.use(express.json())
 app.use('/users',userRouter)
-app.use('/hospitals',hospitalRouter)
+app.use('/hospitals',hospitallRouter)
 
 
 app.get('/', (req, res) => res.send('Hello World!'))
