@@ -9,11 +9,11 @@ export const signUp=async(req,res)=>{
     const {phoneNum,id,name,email,password}=req.body
     const user=await userModel.findOne({email})
    if(user){
-    res.json({message:'the email is already used'})
+    res.status(400).json({message:'the email is already used'})
    }else{
     bcrypt.hash(password, Number(process.env.Round), async function(err, hash) {
         await userModel.insertMany({phoneNum,id,name,email,password:hash})
-        res.json({message:"success"})
+        res.status(201).json({message:"success"})
         // Store hash in your password DB.
     });
    }   
@@ -31,14 +31,14 @@ export const signIn=async(req,res)=>{
         const match = await bcrypt.compare(password, user.password);
         if(match){
             let token=jwt.sign({email:user.email,name:user.name,role:user.role,userId:user._id},process.env.secretKey)
-            res.json({message:"success",token})
+            res.status(201).json({message:"success",token})
 
 
         }else{
-            res.json({message:"Password Incorrect"})
+            res.status(400).json({message:"Password Incorrect"})
         }
     }else{
-        res.json({message:"Account Not Found"})
+        res.status(500).json({message:"Account Not Found"})
     }
 
 }
